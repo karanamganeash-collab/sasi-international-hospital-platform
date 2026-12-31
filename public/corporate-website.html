@@ -1,0 +1,2421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+      ==========================================================================
+      SASI INTERNATIONAL HOSPITAL — SINGLE-FILE INSTITUTIONAL CORPORATE WEBSITE
+      ==========================================================================
+      Deliverable: Self-contained HTML5 + Modern CSS3 + Vanilla JavaScript.
+      Design System:
+        - Deep Navy (#0F1E36)         — headings, header accents, footer surface
+        - Crisp Alabaster (#F8F9FA)   — primary page canvas
+        - Pure White (#FFFFFF)        — elevated editorial cards & form surface
+        - Hairline Border (#E2E8F0)   — 1px structural dividers & card borders
+        - Charcoal Slate (#212529)    — primary body copy
+        - Muted Slate (#475569)       — secondary labels & supporting copy
+        - Muted Gold (#C59B27)        — primary CTAs, active markers, fine rules
+        - Accessible Gold Ink (#846412) — WCAG AA gold-toned text on white
+        - Footer Muted Text (#CBD5E1) — light text on Deep Navy footer
+
+      Data Integrity:
+        All institutional details, contact numbers, leadership name, address,
+        and clinical departments match verified project records. No statistics,
+        certifications, awards, testimonials, or unconfirmed email addresses
+        have been fabricated.
+
+      Standalone Usage & Image Replacement:
+        Open this file directly in any modern browser, or serve it via your web
+        host. When hosting outside this workspace, replace the two <img> src
+        paths (search for "IMAGE SLOT") with your hosted institutional photos
+        or local relative paths. Built-in CSS fallbacks ensure no broken frames.
+      ==========================================================================
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sasi International Hospital | Vizianagaram, Andhra Pradesh</title>
+    <meta
+      name="description"
+      content="Sasi International Hospital in Vizianagaram, Andhra Pradesh. Multi-specialty medical care, nine clinical departments, and 24/7 emergency and trauma contact."
+    />
+    <meta property="og:title" content="Sasi International Hospital | Vizianagaram" />
+    <meta
+      property="og:description"
+      content="Your Health, Our Mission. Your Trust, Our Strength. Multi-specialty healthcare and consultation scheduling in Vizianagaram, Andhra Pradesh."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sasiinternationalhospital.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Replace canonical URL when deploying to a custom path or subdomain -->
+    <link rel="canonical" href="https://sasiinternationalhospital.com/" />
+
+    <!-- Google Fonts: Playfair Display (600, 700) & Inter (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data containing ONLY verified institutional information -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hospital",
+        "name": "Sasi International Hospital",
+        "url": "https://sasiinternationalhospital.com/",
+        "telephone": "+91-90594-74225",
+        "founder": {
+          "@type": "Person",
+          "name": "Dr. S. Sasi Bhushana Rao Sasapu"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Main Road, Nelimarla Road, Near Ayyappa Swamy Temple, Ayyappa Nagar, Phool Bagh Colony",
+          "addressLocality": "Vizianagaram",
+          "addressRegion": "Andhra Pradesh",
+          "postalCode": "535002",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+
+    <style>
+      /* ======================================================================
+         1. DESIGN TOKENS & RESET
+         ====================================================================== */
+      :root {
+        /* Exact Brand Palette */
+        --navy: #0f1e36;
+        --navy-soft: #182b4a;
+        --alabaster: #f8f9fa;
+        --white: #ffffff;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text-primary: #212529;
+        --text-secondary: #475569;
+        --gold: #c59b27;
+        --gold-hover: #b28a1d;
+        --gold-ink: #7d5f0f; /* >= 5.3:1 contrast on #FFFFFF / #F8F9FA */
+        --footer-text: #cbd5e1;
+        --danger: #991b1b;
+        --danger-bg: #fef2f2;
+        --danger-border: #fecaca;
+        --success: #0f4c3a;
+        --success-bg: #f0fdf4;
+        --success-border: #bbf7d0;
+
+        /* Typography */
+        --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+        --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+        /* Layout & Motion */
+        --container-max: 1240px;
+        --gutter: clamp(1rem, 3vw, 2rem);
+        --section-space: clamp(3.75rem, 6.5vw, 6rem); /* ~96px desktop */
+        --radius: 3px;
+        --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background-color: var(--alabaster);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font-family: inherit;
+        font-size: inherit;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: var(--font-heading);
+        color: var(--navy);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 1rem;
+        z-index: 200;
+        padding: 0.75rem 1.25rem;
+        background-color: var(--navy);
+        color: var(--white);
+        font-size: 0.875rem;
+        font-weight: 600;
+        border-radius: var(--radius);
+        transition: top var(--transition);
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      /* Respect user motion preferences */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ======================================================================
+         2. LAYOUT UTILITIES & 12-COLUMN GRID
+         ====================================================================== */
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+
+      .section {
+        padding-block: var(--section-space);
+        scroll-margin-top: 76px;
+      }
+
+      .section--white {
+        background-color: var(--white);
+        border-block: 1px solid var(--border);
+      }
+
+      .section--navy {
+        background-color: var(--navy);
+        color: var(--white);
+      }
+
+      .section-kicker {
+        display: inline-block;
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-ink);
+        margin-bottom: 0.875rem;
+      }
+
+      .section-kicker--light {
+        color: #e6c66a;
+      }
+
+      .section-title {
+        font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .section-title--light {
+        color: var(--white);
+      }
+
+      .section-lead {
+        font-size: clamp(1rem, 1.3vw, 1.0625rem);
+        color: var(--text-secondary);
+        max-width: 64ch;
+        line-height: 1.65;
+      }
+
+      .gold-rule {
+        width: 48px;
+        height: 2px;
+        background-color: var(--gold);
+        border: 0;
+        margin: 1.25rem 0 1.5rem;
+      }
+
+      .grid-12 {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color var(--transition), border-color var(--transition),
+          color var(--transition), transform var(--transition);
+      }
+
+      /* Muted Gold CTA with Deep Navy text => ~6.4:1 WCAG AA+ contrast */
+      .btn--gold {
+        background-color: var(--gold);
+        color: var(--navy);
+        border-color: var(--gold);
+      }
+
+      .btn--gold:hover {
+        background-color: var(--gold-hover);
+        border-color: var(--gold-hover);
+      }
+
+      .btn--outline {
+        background-color: transparent;
+        color: var(--navy);
+        border-color: var(--navy);
+      }
+
+      .btn--outline:hover {
+        background-color: var(--navy);
+        color: var(--white);
+      }
+
+      .btn--outline-light {
+        background-color: transparent;
+        color: var(--white);
+        border-color: rgba(255, 255, 255, 0.45);
+      }
+
+      .btn--outline-light:hover {
+        border-color: var(--gold);
+        color: #f3d988;
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--navy);
+        background: none;
+        border: 0;
+        padding: 0.25rem 0;
+        min-height: 40px;
+        cursor: pointer;
+        border-bottom: 1px solid transparent;
+        transition: color var(--transition), border-color var(--transition);
+      }
+
+      .btn-text-link:hover {
+        color: var(--gold-ink);
+        border-bottom-color: var(--gold);
+      }
+
+      /* ======================================================================
+         3. SECTION 01 — STICKY PREMIUM HEADER (Strict 3-Zone Single Row)
+         ====================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background-color: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+        transition: border-color var(--transition), background-color var(--transition);
+      }
+
+      .site-header.is-scrolled {
+        border-bottom-color: var(--border-strong);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        min-height: 72px;
+      }
+
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: var(--navy);
+        font-family: var(--font-heading);
+        font-size: 1.1875rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 44px;
+      }
+
+      .brand-symbol {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+
+      .primary-nav {
+        display: none;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-block: 0.375rem;
+        border-bottom: 2px solid transparent;
+        transition: color var(--transition), border-color var(--transition);
+      }
+
+      .nav-link:hover,
+      .nav-link.is-active {
+        color: var(--navy);
+        border-bottom-color: var(--gold);
+      }
+
+      .header-actions {
+        display: none;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background-color: var(--white);
+        color: var(--navy);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: border-color var(--transition), background-color var(--transition);
+      }
+
+      .menu-toggle:hover {
+        border-color: var(--navy);
+      }
+
+      /* Collapsible Mobile Navigation Drawer */
+      .mobile-nav {
+        display: none;
+        background-color: var(--white);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mobile-nav.is-open {
+        display: block;
+      }
+
+      .mobile-nav-inner {
+        padding-block: 1rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--navy);
+        border-bottom: 1px solid var(--border);
+        transition: color var(--transition);
+      }
+
+      .mobile-nav-link:hover {
+        color: var(--gold-ink);
+      }
+
+      .mobile-nav .btn {
+        margin-top: 1rem;
+        width: 100%;
+      }
+
+      @media (min-width: 900px) {
+        .primary-nav {
+          display: flex;
+        }
+        .header-actions {
+          display: flex;
+        }
+        .menu-toggle,
+        .mobile-nav,
+        .mobile-nav.is-open {
+          display: none;
+        }
+      }
+
+      /* ======================================================================
+         4. SECTION 02 — PREMIUM TWO-COLUMN HERO
+         ====================================================================== */
+      .hero {
+        padding-block: clamp(2.5rem, 5.5vw, 5.25rem);
+      }
+
+      .hero-grid {
+        align-items: stretch;
+      }
+
+      .hero-copy {
+        grid-column: span 12;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-title {
+        font-size: clamp(2.35rem, 4.4vw, 3.625rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 1.25rem;
+        max-width: 14ch;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1rem, 1.35vw, 1.125rem);
+        color: var(--text-secondary);
+        line-height: 1.65;
+        max-width: 54ch;
+        margin-bottom: 2rem;
+      }
+
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.875rem 1.25rem;
+      }
+
+      .hero-trust-note {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+      }
+
+      .hero-trust-note strong {
+        color: var(--navy);
+        font-weight: 600;
+      }
+
+      .hero-emergency-link {
+        color: var(--danger);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-emergency-link:hover {
+        text-decoration: underline;
+      }
+
+      .hero-media {
+        grid-column: span 12;
+      }
+
+      .framed-media {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background-color: var(--navy);
+      }
+
+      .framed-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .framed-media:hover img {
+        transform: scale(1.015);
+      }
+
+      .media-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+        color: var(--footer-text);
+        background-color: var(--navy);
+      }
+
+      .media-fallback-title {
+        font-family: var(--font-heading);
+        font-size: 1.375rem;
+        color: var(--white);
+        margin-top: 0.75rem;
+      }
+
+      .media-fallback-sub {
+        font-size: 0.875rem;
+        margin-top: 0.375rem;
+        color: var(--footer-text);
+      }
+
+      .media-caption {
+        margin-top: 0.625rem;
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      @media (min-width: 960px) {
+        .hero-copy {
+          grid-column: span 6;
+          padding-right: 1.5rem;
+        }
+        .hero-media {
+          grid-column: span 6;
+        }
+        .framed-media--hero {
+          aspect-ratio: 5 / 4;
+        }
+      }
+
+      /* ======================================================================
+         5. SECTION 03 — TRUST & CREDENTIALS STRIP (Non-Numeric Verified Facts)
+         ====================================================================== */
+      .metrics-band {
+        background-color: var(--white);
+        border-block: 1px solid var(--border);
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+
+      .metric-item {
+        padding: 1.75rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .metric-item:last-child {
+        border-bottom: 0;
+      }
+
+      .metric-value {
+        font-family: var(--font-heading);
+        font-size: 1.875rem;
+        font-weight: 700;
+        color: var(--navy);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .metric-label {
+        margin-top: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold-ink);
+      }
+
+      .metric-desc {
+        margin-top: 0.375rem;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      @media (min-width: 640px) {
+        .metrics-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .metric-item:nth-child(odd) {
+          border-right: 1px solid var(--border);
+        }
+        .metric-item:nth-last-child(-n + 2) {
+          border-bottom: 0;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .metrics-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .metric-item {
+          padding: 2.25rem 2rem;
+          border-bottom: 0;
+          border-right: 1px solid var(--border);
+        }
+        .metric-item:first-child {
+          padding-left: 0;
+        }
+        .metric-item:last-child {
+          border-right: 0;
+          padding-right: 0;
+        }
+      }
+
+      /* ======================================================================
+         6. SECTION 04 — ABOUT THE ORGANIZATION
+         ====================================================================== */
+      .about-media {
+        grid-column: span 12;
+      }
+
+      .about-copy {
+        grid-column: span 12;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .about-prose {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 60ch;
+        margin-bottom: 1.125rem;
+      }
+
+      .fact-list {
+        margin: 1.5rem 0 2rem;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.5rem;
+      }
+
+      .fact-list dt {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .fact-list dd {
+        margin: 0.25rem 0 0;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--navy);
+      }
+
+      @media (min-width: 640px) {
+        .fact-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 960px) {
+        .about-media {
+          grid-column: span 6;
+        }
+        .about-copy {
+          grid-column: span 6;
+          padding-left: 1.5rem;
+        }
+      }
+
+      /* ======================================================================
+         7. SECTION 05 — CORE SERVICES / PRACTICE AREAS (3-Column Grid)
+         ====================================================================== */
+      .section-header {
+        margin-bottom: clamp(2rem, 4vw, 3.25rem);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .services-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .services-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .service-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 2rem 1.75rem;
+        background-color: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        transition: border-color var(--transition), transform var(--transition);
+      }
+
+      .service-card:hover {
+        border-color: var(--navy);
+        transform: translateY(-2px);
+      }
+
+      .service-icon {
+        width: 28px;
+        height: 28px;
+        color: var(--navy);
+        margin-bottom: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      .service-category {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-ink);
+        margin-bottom: 0.5rem;
+      }
+
+      .service-title {
+        font-size: 1.375rem;
+        font-weight: 600;
+        line-height: 1.25;
+        margin-bottom: 0.75rem;
+      }
+
+      .service-desc {
+        font-size: 0.9375rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        flex: 1;
+      }
+
+      /* ======================================================================
+         8. SECTION 06 — WHY CHOOSE US (Clean 2-Column Institutional Standards)
+         ====================================================================== */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .pillar-item {
+        display: flex;
+        gap: 1.25rem;
+        padding-block: 1.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .pillar-icon-wrap {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        color: var(--navy);
+        flex-shrink: 0;
+      }
+
+      .pillar-title {
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.375rem;
+      }
+
+      .pillar-desc {
+        font-size: 0.9375rem;
+        color: var(--text-secondary);
+        line-height: 1.65;
+        max-width: 52ch;
+      }
+
+      @media (min-width: 820px) {
+        .pillars-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 3.5rem;
+        }
+      }
+
+      /* ======================================================================
+         9. SECTION 07 — CONSULTATION CTA
+         ====================================================================== */
+      .cta-band-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .cta-copy {
+        max-width: 62ch;
+      }
+
+      .cta-copy p {
+        color: var(--footer-text);
+        font-size: 1.0625rem;
+        line-height: 1.65;
+      }
+
+      .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      @media (min-width: 960px) {
+        .cta-band-inner {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      /* ======================================================================
+         10. SECTION 08 — CONTACT / ENQUIRY FORM
+         ====================================================================== */
+      .contact-info-col {
+        grid-column: span 12;
+      }
+
+      .contact-form-col {
+        grid-column: span 12;
+      }
+
+      @media (min-width: 960px) {
+        .contact-info-col {
+          grid-column: span 5;
+          padding-right: 1rem;
+        }
+        .contact-form-col {
+          grid-column: span 7;
+        }
+      }
+
+      .contact-detail-list {
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .contact-detail-item {
+        padding-block: 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .contact-detail-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 0.375rem;
+      }
+
+      .contact-detail-value {
+        font-size: 0.9375rem;
+        color: var(--navy);
+        font-weight: 500;
+        line-height: 1.55;
+      }
+
+      .contact-detail-value--mono {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .contact-detail-value--emergency {
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .contact-detail-value a:hover {
+        text-decoration: underline;
+      }
+
+      .form-panel {
+        background-color: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .form-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .form-field--full {
+          grid-column: span 2;
+        }
+      }
+
+      .form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--navy);
+        margin-bottom: 0.4375rem;
+      }
+
+      .form-optional {
+        color: var(--text-secondary);
+        font-weight: 400;
+        font-size: 0.8125rem;
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.6875rem 0.875rem;
+        background-color: var(--white);
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        transition: border-color var(--transition), background-color var(--transition);
+      }
+
+      .form-textarea {
+        min-height: 128px;
+        resize: vertical;
+      }
+
+      .form-input:hover,
+      .form-textarea:hover {
+        border-color: var(--navy);
+      }
+
+      .form-input:focus-visible,
+      .form-textarea:focus-visible {
+        border-color: var(--navy);
+        outline: 2px solid var(--gold);
+        outline-offset: 1px;
+      }
+
+      .form-input[aria-invalid="true"],
+      .form-textarea[aria-invalid="true"] {
+        border-color: var(--danger);
+        background-color: var(--danger-bg);
+      }
+
+      .field-error {
+        margin-top: 0.375rem;
+        font-size: 0.8125rem;
+        color: var(--danger);
+        min-height: 1.125rem;
+      }
+
+      .form-alert {
+        margin-bottom: 1.25rem;
+        padding: 0.875rem 1rem;
+        border-radius: var(--radius);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        border: 1px solid transparent;
+      }
+
+      .form-alert--error {
+        background-color: var(--danger-bg);
+        border-color: var(--danger-border);
+        color: var(--danger);
+      }
+
+      .form-alert--success {
+        background-color: var(--success-bg);
+        border-color: var(--success-border);
+        color: var(--success);
+      }
+
+      .form-footer-row {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.875rem;
+      }
+
+      .form-integration-note {
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+        line-height: 1.55;
+      }
+
+      /* ======================================================================
+         11. SECTION 09 — FORMAL EDITORIAL FOOTER
+         ====================================================================== */
+      .site-footer {
+        background-color: var(--navy);
+        color: var(--footer-text);
+        padding-top: clamp(3.5rem, 5.5vw, 5rem);
+        padding-bottom: 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-bottom: 3rem;
+      }
+
+      @media (min-width: 640px) {
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: 1.6fr 0.9fr 1.3fr 1fr;
+          gap: 3rem;
+        }
+      }
+
+      .footer-brand {
+        font-family: var(--font-heading);
+        font-size: 1.375rem;
+        font-weight: 700;
+        color: var(--white);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.875rem;
+      }
+
+      .footer-desc {
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--footer-text);
+        max-width: 36ch;
+      }
+
+      .footer-heading {
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #e6c66a;
+        margin-bottom: 1.125rem;
+      }
+
+      .footer-links {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        font-size: 0.9rem;
+      }
+
+      .footer-links a,
+      .footer-links button {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--footer-text);
+        cursor: pointer;
+        text-align: left;
+        transition: color var(--transition);
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--white);
+        text-decoration: underline;
+      }
+
+      .footer-bottom {
+        padding-top: 1.75rem;
+        border-top: 1px solid rgba(203, 213, 225, 0.22);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        font-size: 0.8125rem;
+        color: var(--footer-text);
+      }
+
+      /* ======================================================================
+         12. ACCESSIBLE MODAL (Service Details & Legal Notices)
+         ====================================================================== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        background-color: rgba(15, 30, 54, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 580px;
+        max-height: 88vh;
+        overflow-y: auto;
+        background-color: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: clamp(1.5rem, 3vw, 2.25rem);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background-color: var(--white);
+        color: var(--navy);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: border-color var(--transition), background-color var(--transition);
+      }
+
+      .modal-close:hover {
+        border-color: var(--navy);
+      }
+
+      .modal-body {
+        padding-block: 1.25rem;
+        font-size: 0.9375rem;
+        line-height: 1.68;
+        color: var(--text-secondary);
+      }
+
+      .modal-body p + p {
+        margin-top: 0.875rem;
+      }
+
+      .modal-meta {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.875rem;
+        color: var(--navy);
+      }
+
+      .modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ======================================================================
+         SECTION 01 — STICKY PREMIUM HEADER
+         ====================================================================== -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Symbol + Wordmark -->
+        <a class="brand-mark" href="#home" aria-label="Sasi International Hospital Home">
+          <svg
+            class="brand-symbol"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="1" y="1" width="30" height="30" rx="2" stroke="#0F1E36" stroke-width="1.5" />
+            <path d="M16 8V24M8 16H24" stroke="#C59B27" stroke-width="2" stroke-linecap="square" />
+          </svg>
+          <span>Sasi International</span>
+        </a>
+
+        <!-- Zone 2: Single-Row Desktop Navigation -->
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="nav-link is-active" href="#home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Primary Consultation CTA -->
+        <div class="header-actions">
+          <a class="btn btn--gold" href="#contact" data-prefill-subject="Consultation Request">
+            Schedule a Consultation
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Collapsible Mobile Navigation -->
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <div class="container mobile-nav-inner">
+          <a class="mobile-nav-link" href="#home">Home</a>
+          <a class="mobile-nav-link" href="#about">About</a>
+          <a class="mobile-nav-link" href="#services">Services</a>
+          <a class="mobile-nav-link" href="#contact">Contact</a>
+          <a class="btn btn--gold" href="#contact" data-prefill-subject="Consultation Request">
+            Schedule a Consultation
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- ====================================================================
+           SECTION 02 — PREMIUM TWO-COLUMN HERO
+           ==================================================================== -->
+      <section class="hero" id="home" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="grid-12 hero-grid">
+            <div class="hero-copy">
+              <span class="section-kicker">Vizianagaram, Andhra Pradesh</span>
+              <h1 class="hero-title" id="hero-heading">Your Health, Our Priority.</h1>
+              <p class="hero-subtitle">
+                Advanced Healthcare. Compassionate Care. Better Living. Sasi International Hospital provides structured multi-specialty clinical care and dedicated 24/7 emergency contact for patients and families.
+              </p>
+              <div class="hero-cta-row">
+                <a class="btn btn--gold" href="#contact" data-prefill-subject="Consultation Request">
+                  Schedule a Consultation
+                </a>
+                <a class="btn btn--outline" href="#services">
+                  Explore Our Services
+                </a>
+              </div>
+              <div class="hero-trust-note">
+                <span><strong>Appointments:</strong> <a href="tel:+919059474225" class="contact-detail-value--mono">+91 90594 74225</a></span>
+                <span>24/7 Emergency &amp; Trauma: <a class="hero-emergency-link" href="tel:08922242455">08922 242455</a></span>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <!-- IMAGE SLOT 1: Replace src with your institutional exterior photograph -->
+              <div class="framed-media framed-media--hero">
+                <img
+                  src="/src/assets/images/hero_hospital_exterior_1798707864521.jpg"
+                  alt="Modern exterior architecture of Sasi International Hospital in Vizianagaram, Andhra Pradesh"
+                  referrerpolicy="no-referrer"
+                  loading="eager"
+                  data-fallback-title="Sasi International Hospital"
+                  data-fallback-sub="Main Road, Nelimarla Road, Vizianagaram – 535002"
+                />
+              </div>
+              <p class="media-caption">
+                Sasi International Hospital — Main Road, Nelimarla Road, Vizianagaram.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 03 — TRUST & CREDENTIALS STRIP
+           Non-numeric verified trust statements (zero fabricated statistics).
+           ==================================================================== -->
+      <section class="metrics-band" aria-label="Institutional overview highlights">
+        <div class="container">
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <div class="metric-value">24/7</div>
+              <div class="metric-label">Emergency &amp; Trauma</div>
+              <p class="metric-desc">Dedicated emergency line maintained separately from outpatient scheduling.</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value">Nine</div>
+              <div class="metric-label">Clinical Departments</div>
+              <p class="metric-desc">Coordinated specialty care spanning surgical, medical, and diagnostic disciplines.</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value">Verified</div>
+              <div class="metric-label">Public Information</div>
+              <p class="metric-desc">All leadership, schedule, and service records published only after confirmation.</p>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value">Protected</div>
+              <div class="metric-label">Patient Confidentiality</div>
+              <p class="metric-desc">Consultation enquiries and personal details handled with institutional discretion.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 04 — ABOUT THE ORGANIZATION
+           ==================================================================== -->
+      <section class="section" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="grid-12">
+            <div class="about-media">
+              <!-- IMAGE SLOT 2: Replace src with your corporate atrium or interior photograph -->
+              <div class="framed-media">
+                <img
+                  src="/src/assets/images/hospital_reception_atrium_1798707866050.jpg"
+                  alt="Calm, sunlit reception atrium inside Sasi International Hospital"
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                  data-fallback-title="Institutional Reception & Atrium"
+                  data-fallback-sub="Patient Guidance & Outpatient Coordination"
+                />
+              </div>
+            </div>
+
+            <div class="about-copy">
+              <span class="section-kicker">About the Institution</span>
+              <h2 class="section-title" id="about-heading">
+                Disciplined Healthcare Built on Patient Trust
+              </h2>
+              <hr class="gold-rule" />
+              <p class="about-prose">
+                Your Health, Our Mission. Your Trust, Our Strength. Located on Main Road, Nelimarla Road in Vizianagaram, Sasi International Hospital delivers structured multi-specialty medical care supported by clear communication and attentive clinical coordination.
+              </p>
+              <p class="about-prose">
+                Our institutional approach keeps emergency and trauma access completely distinct from outpatient appointment desks, ensuring urgent inquiries receive immediate direction while scheduled consultations proceed with clarity.
+              </p>
+
+              <dl class="fact-list">
+                <div>
+                  <dt>Founder &amp; Managing Director</dt>
+                  <dd>Dr. S. Sasi Bhushana Rao Sasapu</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd>Phool Bagh Colony, Vizianagaram – 535002</dd>
+                </div>
+                <div>
+                  <dt>Outpatient Appointment Desk</dt>
+                  <dd class="contact-detail-value--mono">+91 90594 74225</dd>
+                </div>
+                <div>
+                  <dt>24/7 Emergency Contact</dt>
+                  <dd class="contact-detail-value--mono">08922 242455</dd>
+                </div>
+              </dl>
+
+              <div>
+                <a class="btn btn--outline" href="#why-choose">
+                  Discover Our Story
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 05 — CORE SERVICES / PRACTICE AREAS (3-Column Grid)
+           ==================================================================== -->
+      <section class="section section--white" id="services" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Core Clinical Departments</span>
+            <h2 class="section-title" id="services-heading">
+              Nine Specialty Practice Areas
+            </h2>
+            <p class="section-lead">
+              Explore our clinical departments below. Select any practice area for detailed scope information or to prepare a consultation enquiry directly with our appointment desk.
+            </p>
+          </div>
+
+          <div class="services-grid" id="services-grid">
+            <!-- Rendered cleanly from verified institutional records via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 06 — WHY CHOOSE US
+           ==================================================================== -->
+      <section class="section" id="why-choose" aria-labelledby="why-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Institutional Standards</span>
+            <h2 class="section-title" id="why-heading">
+              Why Patients &amp; Families Choose Us
+            </h2>
+            <p class="section-lead">
+              Guided by disciplined clinical operations, verified public communication, and respectful care at every stage of a visit.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-item">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Professional Expertise</h3>
+                <p class="pillar-desc">
+                  Structured care organized across nine dedicated clinical departments, with verified clinician profiles maintained directly by hospital administration.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-item">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 20c1.5-3.5 4.2-5 7-5s5.5 1.5 7 5" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Client-Focused Approach</h3>
+                <p class="pillar-desc">
+                  Dedicated outpatient scheduling keeps routine consultations orderly, while the 24/7 emergency and trauma contact remains immediately accessible.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-item">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 5h16v11H8l-4 3V5z" />
+                  <path d="M8 9h8M8 12h5" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Transparent Communication</h3>
+                <p class="pillar-desc">
+                  Only confirmed institutional details are published publicly. Unconfirmed schedules, fees, and credentials are never fabricated or overstated.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-item">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Strategic Care Coordination</h3>
+                <p class="pillar-desc">
+                  Diagnostic laboratories, intensive care, surgical theatres, and outpatient desks work in alignment to support timely clinical decision-making.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-item">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="5" y="11" width="14" height="9" rx="1" />
+                  <path d="M8 11V8a4 4 0 018 0v3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Confidentiality &amp; Integrity</h3>
+                <p class="pillar-desc">
+                  Patient enquiries, medical concerns, and personal contact records are treated strictly as private institutional information.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-item">
+              <div class="pillar-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M22 12h-4l-3 8-6-16-3 8H2" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Separate Emergency Readiness</h3>
+                <p class="pillar-desc">
+                  Immediate 24/7 telephone access (08922 242455) ensures emergency and trauma calls never wait behind standard appointment queues.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 07 — CONSULTATION CTA
+           ==================================================================== -->
+      <section class="section section--navy" aria-labelledby="cta-heading">
+        <div class="container cta-band-inner">
+          <div class="cta-copy">
+            <span class="section-kicker section-kicker--light">Consultation &amp; Enquiries</span>
+            <h2 class="section-title section-title--light" id="cta-heading">
+              Speak Directly With Our Appointment Desk
+            </h2>
+            <p>
+              Submit an enquiry below to request consultation details, department timings, or institutional assistance. For urgent medical emergencies, call our 24/7 emergency line directly.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--gold" href="#contact" data-prefill-subject="Consultation Request">
+              Schedule Your Consultation
+            </a>
+            <a class="btn btn--outline-light" href="tel:+919059474225">
+              Call +91 90594 74225
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 08 — CONTACT / ENQUIRY SECTION
+           ==================================================================== -->
+      <section class="section section--white" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="grid-12">
+            <div class="contact-info-col">
+              <span class="section-kicker">Contact &amp; Location</span>
+              <h2 class="section-title" id="contact-heading">Submit an Enquiry</h2>
+              <p class="section-lead">
+                Our hospital desk in Vizianagaram is available for outpatient appointment enquiries, department information, and institutional coordination.
+              </p>
+
+              <ul class="contact-detail-list">
+                <li class="contact-detail-item">
+                  <span class="contact-detail-label">Hospital Address</span>
+                  <span class="contact-detail-value">
+                    Main Road, Nelimarla Road, Near Ayyappa Swamy Temple, Ayyappa Nagar, Phool Bagh Colony, Vizianagaram, Andhra Pradesh – 535002
+                  </span>
+                </li>
+                <li class="contact-detail-item">
+                  <span class="contact-detail-label">Appointment Desk</span>
+                  <span class="contact-detail-value contact-detail-value--mono">
+                    <a href="tel:+919059474225">+91 90594 74225</a>
+                  </span>
+                </li>
+                <li class="contact-detail-item">
+                  <span class="contact-detail-label">24/7 Emergency &amp; Trauma</span>
+                  <span class="contact-detail-value contact-detail-value--mono contact-detail-value--emergency">
+                    <a href="tel:08922242455">08922 242455</a>
+                  </span>
+                </li>
+                <li class="contact-detail-item">
+                  <span class="contact-detail-label">Official Website</span>
+                  <span class="contact-detail-value">
+                    <a href="https://sasiinternationalhospital.com/" target="_blank" rel="noreferrer">
+                      sasiinternationalhospital.com
+                    </a>
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="contact-form-col">
+              <div class="form-panel">
+                <div
+                  id="form-feedback"
+                  class="form-alert"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
+
+                <form id="enquiry-form" novalidate>
+                  <div class="form-grid">
+                    <div>
+                      <label class="form-label" for="full-name">Full Name</label>
+                      <input
+                        class="form-input"
+                        id="full-name"
+                        name="fullName"
+                        type="text"
+                        autocomplete="name"
+                        required
+                        aria-describedby="err-full-name"
+                      />
+                      <div class="field-error" id="err-full-name" aria-live="polite"></div>
+                    </div>
+
+                    <div>
+                      <label class="form-label" for="email">Email Address</label>
+                      <input
+                        class="form-input"
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        aria-describedby="err-email"
+                      />
+                      <div class="field-error" id="err-email" aria-live="polite"></div>
+                    </div>
+
+                    <div>
+                      <label class="form-label" for="phone">
+                        Phone Number <span class="form-optional">(optional)</span>
+                      </label>
+                      <input
+                        class="form-input contact-detail-value--mono"
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        autocomplete="tel"
+                        placeholder="+91 9XXXXXXXXX"
+                        aria-describedby="err-phone"
+                      />
+                      <div class="field-error" id="err-phone" aria-live="polite"></div>
+                    </div>
+
+                    <div>
+                      <label class="form-label" for="subject">Subject</label>
+                      <input
+                        class="form-input"
+                        id="subject"
+                        name="subject"
+                        type="text"
+                        required
+                        aria-describedby="err-subject"
+                      />
+                      <div class="field-error" id="err-subject" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-field--full">
+                      <label class="form-label" for="message">Message</label>
+                      <textarea
+                        class="form-textarea"
+                        id="message"
+                        name="message"
+                        required
+                        aria-describedby="err-message"
+                      ></textarea>
+                      <div class="field-error" id="err-message" aria-live="polite"></div>
+                    </div>
+                  </div>
+
+                  <div class="form-footer-row">
+                    <button class="btn btn--gold" id="submit-btn" type="submit">
+                      Validate &amp; Submit Enquiry
+                    </button>
+                    <p class="form-integration-note">
+                      Standalone template note: No email server is attached to this HTML file. Configure <code>submitEnquiryToBackend()</code> in the script to connect your preferred API or form service.
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         SECTION 09 — FORMAL EDITORIAL FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Sasi International Hospital</div>
+            <p class="footer-desc">
+              Your Health, Our Mission. Your Trust, Our Strength. Multi-specialty healthcare institution serving patients and families in Vizianagaram, Andhra Pradesh.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Contact</h3>
+            <ul class="footer-links">
+              <li>Appointment: <a href="tel:+919059474225">+91 90594 74225</a></li>
+              <li>24/7 Emergency: <a href="tel:08922242455">08922 242455</a></li>
+              <li>
+                Main Road, Nelimarla Road, Near Ayyappa Swamy Temple, Ayyappa Nagar, Phool Bagh Colony, Vizianagaram – 535002
+              </li>
+              <li>
+                <a href="https://sasiinternationalhospital.com/" target="_blank" rel="noreferrer">
+                  sasiinternationalhospital.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Legal</h3>
+            <ul class="footer-links">
+              <li><button type="button" data-legal="privacy">Privacy Policy</button></li>
+              <li><button type="button" data-legal="terms">Terms and Conditions</button></li>
+              <li><button type="button" data-legal="disclaimer">Legal Disclaimer</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>
+            &copy; <span id="current-year"></span> Sasi International Hospital, Vizianagaram. All rights reserved.
+          </div>
+          <div>Founder &amp; Managing Director: Dr. S. Sasi Bhushana Rao Sasapu</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Accessible Modal Dialog (Service Details & Legal Notices) -->
+    <div class="modal-backdrop" id="info-modal" hidden>
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        tabindex="-1"
+      >
+        <div class="modal-header">
+          <div>
+            <span class="section-kicker" id="modal-kicker">Details</span>
+            <h2 id="modal-title" style="font-size: 1.5rem;">Title</h2>
+          </div>
+          <button
+            class="modal-close"
+            id="modal-close"
+            type="button"
+            aria-label="Close dialog"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         VANILLA JAVASCRIPT — INTERACTIONS, VALIDATION & INTEGRATION HOOK
+         ====================================================================== -->
+    <script>
+      (function () {
+        "use strict";
+
+        // ------------------------------------------------------------------
+        // 1. VERIFIED DEPARTMENTS DATA (Zero fabricated claims or stats)
+        // ------------------------------------------------------------------
+        const SERVICES = [
+          {
+            id: "orthopaedics",
+            category: "Surgical & Trauma",
+            title: "Orthopaedics & Trauma Care",
+            description:
+              "Structured evaluation and management of bone, joint, fracture, and trauma-related conditions with coordinated surgical support.",
+            details:
+              "Our Orthopaedics & Trauma Care department supports both scheduled outpatient assessments and trauma consultations routed separately through the hospital emergency line.",
+            icon: '<path d="M8 6a2.5 2.5 0 114-2 2.5 2.5 0 114 2c0 1.4-1.1 2.2-2.2 2.5V15.5c1.1.3 2.2 1.1 2.2 2.5a2.5 2.5 0 11-4 2 2.5 2.5 0 11-4-2c0-1.4 1.1-2.2 2.2-2.5V8.5C9.1 8.2 8 7.4 8 6z"/>'
+          },
+          {
+            id: "paediatrics",
+            category: "Family & Neonatal",
+            title: "Paediatrics & Neonatology",
+            description:
+              "Attentive outpatient and inpatient medical support for newborns, infants, children, and adolescents.",
+            details:
+              "Contact the appointment desk for confirmed paediatric consultation timings and newborn care coordination.",
+            icon: '<circle cx="12" cy="9" r="4"/><path d="M6 20c1.2-3 3.4-4.5 6-4.5s4.8 1.5 6 4.5"/>'
+          },
+          {
+            id: "general-medicine",
+            category: "Internal Medicine",
+            title: "General Medicine",
+            description:
+              "Comprehensive primary evaluation, chronic-care follow-up, and coordinated referrals across hospital specialties.",
+            details:
+              "General Medicine serves as a central clinical point for adult diagnostic assessment, acute illness consultation, and long-term care planning.",
+            icon: '<path d="M6 4v5a4 4 0 008 0V4"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>'
+          },
+          {
+            id: "general-surgery",
+            category: "Surgical Care",
+            title: "General & Laparoscopic Surgery",
+            description:
+              "Evaluation and surgical consultation for general and minimally invasive laparoscopic procedures.",
+            details:
+              "Schedule a consultation with our surgical desk to discuss preoperative evaluation, timing, and confirmed inpatient details.",
+            icon: '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.1 8.4L19 17M8.1 15.6L19 7"/>'
+          },
+          {
+            id: "cardiology",
+            category: "Cardiac Sciences",
+            title: "Cardiology",
+            description:
+              "Dedicated cardiovascular evaluation, diagnostic follow-up, and heart-health consultation services.",
+            details:
+              "Routine cardiac consultations can be arranged via the appointment desk. For acute chest pain or cardiac emergencies, call 08922 242455 immediately.",
+            icon: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>'
+          },
+          {
+            id: "urology",
+            category: "Specialty Care",
+            title: "Urology",
+            description:
+              "Clinical assessment and treatment planning for urinary tract and related urological conditions.",
+            details:
+              "Please reach our appointment desk to confirm specialist availability and recommended diagnostic preparations before visiting.",
+            icon: '<path d="M12 3s6 6.4 6 11a6 6 0 11-12 0c0-4.6 6-11 6-11z"/>'
+          },
+          {
+            id: "neurosciences",
+            category: "Neuro Care",
+            title: "Neurosciences & Neurosurgery",
+            description:
+              "Structured consultation for neurological conditions and neurosurgical evaluation.",
+            details:
+              "Outpatient assessments are coordinated through the appointment desk, while urgent neurological symptoms should be directed to our 24/7 emergency line.",
+            icon: '<path d="M9.5 4a3 3 0 00-3 3c0 .4.1.8.2 1.1A3 3 0 005 11a3 3 0 001 2.2A3 3 0 008.5 18H12V4H9.5zM14.5 4a3 3 0 013 3c0 .4-.1.8-.2 1.1A3 3 0 0119 11a3 3 0 01-1 2.2A3 3 0 0115.5 18H12"/>'
+          },
+          {
+            id: "gynaecology",
+            category: "Women's Health",
+            title: "Gynaecology & Obstetrics",
+            description:
+              "Comprehensive consultation for women's health, maternity care, and obstetric support.",
+            details:
+              "Contact the appointment desk for confirmed consultation timings and maternity care coordination in Vizianagaram.",
+            icon: '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>'
+          },
+          {
+            id: "plastic-surgery",
+            category: "Reconstructive Care",
+            title: "Plastic & Reconstructive Surgery",
+            description:
+              "Clinical evaluation and surgical guidance for reconstructive care needs.",
+            details:
+              "Individual consultation requirements and procedural schedules are provided directly after confirmation by the hospital desk.",
+            icon: '<path d="M12 3l2.2 6.2L20 11l-5.8 2L12 19l-2.2-6L4 11l5.8-1.8L12 3z"/>'
+          }
+        ];
+
+        const LEGAL_NOTICES = {
+          privacy: {
+            kicker: "Legal Notice",
+            title: "Privacy Policy",
+            body:
+              "<p>Sasi International Hospital handles personal enquiry information strictly for appointment coordination and institutional communication.</p>" +
+              "<p>This standalone template does not transmit form submissions to any external server until configured by your web administrator.</p>"
+          },
+          terms: {
+            kicker: "Legal Notice",
+            title: "Terms and Conditions",
+            body:
+              "<p>Information on this website is provided for general institutional awareness and does not replace professional medical advice or emergency clinical triage.</p>" +
+              "<p>Consultation schedules, department availability, and administrative policies are subject to confirmation by the hospital desk.</p>"
+          },
+          disclaimer: {
+            kicker: "Legal Notice",
+            title: "Legal Disclaimer",
+            body:
+              "<p>For life-threatening or urgent medical emergencies, do not rely on online enquiry forms. Call the 24/7 emergency line at <strong>08922 242455</strong> or visit the hospital directly.</p>" +
+              "<p>All institutional details shown reflect verified records supplied for Sasi International Hospital, Vizianagaram.</p>"
+          }
+        };
+
+        // ------------------------------------------------------------------
+        // 2. BACKEND INTEGRATION POINT (Documented for future wiring)
+        // ------------------------------------------------------------------
+        /**
+         * Replace the body of this function to connect a real backend API,
+         * Formspree endpoint, or Firebase Cloud Function.
+         *
+         * Example:
+         *   const res = await fetch("https://your-domain.com/api/enquiries", {
+         *     method: "POST",
+         *     headers: { "Content-Type": "application/json" },
+         *     body: JSON.stringify(payload),
+         *   });
+         *   if (!res.ok) throw new Error("Server returned " + res.status);
+         *   return { delivered: true };
+         */
+        async function submitEnquiryToBackend(_payload) {
+          return { delivered: false };
+        }
+
+        // ------------------------------------------------------------------
+        // 3. RENDER CORE SERVICES GRID
+        // ------------------------------------------------------------------
+        const servicesGrid = document.getElementById("services-grid");
+        if (servicesGrid) {
+          const fragment = document.createDocumentFragment();
+          SERVICES.forEach((service) => {
+            const card = document.createElement("article");
+            card.className = "service-card";
+            card.innerHTML =
+              '<svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              service.icon +
+              "</svg>" +
+              '<span class="service-category">' +
+              service.category +
+              "</span>" +
+              '<h3 class="service-title">' +
+              service.title +
+              "</h3>" +
+              '<p class="service-desc">' +
+              service.description +
+              "</p>" +
+              '<div><button type="button" class="btn-text-link" data-service-id="' +
+              service.id +
+              '">Learn More <span aria-hidden="true">&rarr;</span></button></div>';
+            fragment.appendChild(card);
+          });
+          servicesGrid.appendChild(fragment);
+        }
+
+        // ------------------------------------------------------------------
+        // 4. IMAGE FALLBACK PROTECTION (Zero broken frames offline/online)
+        // ------------------------------------------------------------------
+        document.querySelectorAll("img[data-fallback-title]").forEach((img) => {
+          const applyFallback = () => {
+            if (!img.parentElement || img.parentElement.querySelector(".media-fallback")) return;
+            img.style.display = "none";
+            const fallback = document.createElement("div");
+            fallback.className = "media-fallback";
+            fallback.innerHTML =
+              '<svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
+              '<rect x="1" y="1" width="30" height="30" rx="2" stroke="#C59B27" stroke-width="1.5"/>' +
+              '<path d="M16 8V24M8 16H24" stroke="#FFFFFF" stroke-width="2"/>' +
+              "</svg>" +
+              '<div class="media-fallback-title"></div>' +
+              '<div class="media-fallback-sub"></div>';
+            fallback.querySelector(".media-fallback-title").textContent =
+              img.getAttribute("data-fallback-title") || "";
+            fallback.querySelector(".media-fallback-sub").textContent =
+              img.getAttribute("data-fallback-sub") || "";
+            img.parentElement.appendChild(fallback);
+          };
+          img.addEventListener("error", applyFallback);
+          if (img.complete && img.naturalWidth === 0) applyFallback();
+        });
+
+        // ------------------------------------------------------------------
+        // 5. STICKY HEADER & ACTIVE SCROLL SPY
+        // ------------------------------------------------------------------
+        const header = document.getElementById("site-header");
+        const navLinks = Array.from(document.querySelectorAll(".primary-nav .nav-link"));
+        const sections = navLinks
+          .map((link) => document.querySelector(link.getAttribute("href")))
+          .filter(Boolean);
+
+        const updateHeaderState = () => {
+          if (header) {
+            header.classList.toggle("is-scrolled", window.scrollY > 12);
+          }
+          const offset = window.scrollY + 140;
+          let activeId = "home";
+          sections.forEach((sec) => {
+            if (sec.offsetTop <= offset) activeId = sec.id;
+          });
+          navLinks.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("href") === "#" + activeId);
+          });
+        };
+
+        window.addEventListener("scroll", updateHeaderState, { passive: true });
+        updateHeaderState();
+
+        // ------------------------------------------------------------------
+        // 6. ACCESSIBLE MOBILE MENU
+        // ------------------------------------------------------------------
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileNav = document.getElementById("mobile-nav");
+
+        const setMobileMenuOpen = (open) => {
+          if (!menuToggle || !mobileNav) return;
+          menuToggle.setAttribute("aria-expanded", String(open));
+          menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+          mobileNav.classList.toggle("is-open", open);
+          menuToggle.innerHTML = open
+            ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="square"/></svg>'
+            : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="square"/></svg>';
+        };
+
+        if (menuToggle && mobileNav) {
+          menuToggle.addEventListener("click", () => {
+            const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+            setMobileMenuOpen(!expanded);
+          });
+          mobileNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => setMobileMenuOpen(false));
+          });
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+              setMobileMenuOpen(false);
+              menuToggle.focus();
+            }
+          });
+        }
+
+        // ------------------------------------------------------------------
+        // 7. SUBJECT PREFILL FOR CONSULTATION CTAs
+        // ------------------------------------------------------------------
+        const subjectInput = document.getElementById("subject");
+        document.querySelectorAll("[data-prefill-subject]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const nextSubject = el.getAttribute("data-prefill-subject");
+            if (subjectInput && nextSubject && !subjectInput.value.trim()) {
+              subjectInput.value = nextSubject;
+            }
+          });
+        });
+
+        // ------------------------------------------------------------------
+        // 8. ACCESSIBLE MODAL (Service Details & Legal Notices)
+        // ------------------------------------------------------------------
+        const modalBackdrop = document.getElementById("info-modal");
+        const modalDialog = modalBackdrop ? modalBackdrop.querySelector(".modal-dialog") : null;
+        const modalKicker = document.getElementById("modal-kicker");
+        const modalTitle = document.getElementById("modal-title");
+        const modalBody = document.getElementById("modal-body");
+        const modalActions = document.getElementById("modal-actions");
+        const modalCloseBtn = document.getElementById("modal-close");
+        let lastFocusedElement = null;
+
+        const closeModal = () => {
+          if (!modalBackdrop) return;
+          modalBackdrop.hidden = true;
+          if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+          }
+        };
+
+        const openModal = ({ kicker, title, bodyHtml, actionsHtml }) => {
+          if (!modalBackdrop || !modalKicker || !modalTitle || !modalBody || !modalActions) return;
+          lastFocusedElement = document.activeElement;
+          modalKicker.textContent = kicker;
+          modalTitle.textContent = title;
+          modalBody.innerHTML = bodyHtml;
+          modalActions.innerHTML = actionsHtml;
+          modalBackdrop.hidden = false;
+          if (modalDialog) modalDialog.focus();
+
+          modalActions.querySelectorAll("[data-close-modal]").forEach((btn) => {
+            btn.addEventListener("click", closeModal);
+          });
+          modalActions.querySelectorAll("[data-enquire-subject]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const subj = btn.getAttribute("data-enquire-subject");
+              closeModal();
+              if (subjectInput && subj) subjectInput.value = subj;
+              const contactEl = document.getElementById("contact");
+              if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+              setTimeout(() => {
+                const nameInput = document.getElementById("full-name");
+                if (nameInput) nameInput.focus();
+              }, 350);
+            });
+          });
+        };
+
+        document.addEventListener("click", (event) => {
+          const serviceBtn = event.target.closest("[data-service-id]");
+          if (serviceBtn) {
+            const service = SERVICES.find((s) => s.id === serviceBtn.getAttribute("data-service-id"));
+            if (!service) return;
+            openModal({
+              kicker: service.category,
+              title: service.title,
+              bodyHtml:
+                "<p>" +
+                service.description +
+                "</p><p>" +
+                service.details +
+                '</p><div class="modal-meta"><strong>Appointment Desk:</strong> +91 90594 74225 · <strong>24/7 Emergency:</strong> 08922 242455</div>',
+              actionsHtml:
+                '<button type="button" class="btn btn--outline" data-close-modal>Close</button>' +
+                '<button type="button" class="btn btn--gold" data-enquire-subject="Enquiry: ' +
+                service.title +
+                '">Enquire About This Department</button>'
+            });
+            return;
+          }
+
+          const legalBtn = event.target.closest("[data-legal]");
+          if (legalBtn) {
+            const notice = LEGAL_NOTICES[legalBtn.getAttribute("data-legal")];
+            if (!notice) return;
+            openModal({
+              kicker: notice.kicker,
+              title: notice.title,
+              bodyHtml: notice.body,
+              actionsHtml:
+                '<button type="button" class="btn btn--gold" data-close-modal>Close</button>'
+            });
+          }
+        });
+
+        if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+        if (modalBackdrop) {
+          modalBackdrop.addEventListener("click", (event) => {
+            if (event.target === modalBackdrop) closeModal();
+          });
+        }
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && modalBackdrop && !modalBackdrop.hidden) {
+            closeModal();
+          }
+        });
+
+        // ------------------------------------------------------------------
+        // 9. CONTACT / ENQUIRY FORM VALIDATION (No fake "sent" promises)
+        // ------------------------------------------------------------------
+        const form = document.getElementById("enquiry-form");
+        const feedback = document.getElementById("form-feedback");
+        const submitBtn = document.getElementById("submit-btn");
+
+        const fields = {
+          fullName: {
+            input: document.getElementById("full-name"),
+            error: document.getElementById("err-full-name"),
+            validate: (v) => (v.trim().length < 2 ? "Please enter your full name (at least 2 characters)." : "")
+          },
+          email: {
+            input: document.getElementById("email"),
+            error: document.getElementById("err-email"),
+            validate: (v) => {
+              const trimmed = v.trim();
+              if (!trimmed) return "Please enter your email address.";
+              return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)
+                ? ""
+                : "Please enter a valid email address (for example, name@example.com).";
+            }
+          },
+          phone: {
+            input: document.getElementById("phone"),
+            error: document.getElementById("err-phone"),
+            validate: (v) => {
+              const trimmed = v.trim();
+              if (!trimmed) return "";
+              return /^[0-9+\s()-]{8,20}$/.test(trimmed)
+                ? ""
+                : "Enter a valid phone number or leave this field blank.";
+            }
+          },
+          subject: {
+            input: document.getElementById("subject"),
+            error: document.getElementById("err-subject"),
+            validate: (v) => (v.trim().length < 3 ? "Please enter a brief subject for your enquiry." : "")
+          },
+          message: {
+            input: document.getElementById("message"),
+            error: document.getElementById("err-message"),
+            validate: (v) =>
+              v.trim().length < 10 ? "Please provide at least 10 characters in your message." : ""
+          }
+        };
+
+        const setFieldError = (key, msg) => {
+          const item = fields[key];
+          if (!item || !item.input || !item.error) return;
+          item.error.textContent = msg;
+          item.input.setAttribute("aria-invalid", msg ? "true" : "false");
+        };
+
+        const showFormAlert = (type, text) => {
+          if (!feedback) return;
+          feedback.hidden = false;
+          feedback.className = "form-alert " + (type === "success" ? "form-alert--success" : "form-alert--error");
+          feedback.setAttribute("role", type === "success" ? "status" : "alert");
+          feedback.textContent = text;
+        };
+
+        Object.keys(fields).forEach((key) => {
+          const item = fields[key];
+          if (!item.input) return;
+          item.input.addEventListener("blur", () => {
+            setFieldError(key, item.validate(item.input.value));
+          });
+          item.input.addEventListener("input", () => {
+            if (item.input.getAttribute("aria-invalid") === "true") {
+              setFieldError(key, item.validate(item.input.value));
+            }
+          });
+        });
+
+        if (form) {
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            let firstInvalid = null;
+
+            Object.keys(fields).forEach((key) => {
+              const item = fields[key];
+              const msg = item.validate(item.input.value);
+              setFieldError(key, msg);
+              if (msg && !firstInvalid) firstInvalid = item.input;
+            });
+
+            if (firstInvalid) {
+              showFormAlert("error", "Please review the highlighted fields before submitting.");
+              firstInvalid.focus();
+              return;
+            }
+
+            const payload = {
+              fullName: fields.fullName.input.value.trim(),
+              email: fields.email.input.value.trim(),
+              phone: fields.phone.input.value.trim(),
+              subject: fields.subject.input.value.trim(),
+              message: fields.message.input.value.trim(),
+              submittedAt: new Date().toISOString()
+            };
+
+            submitBtn.disabled = true;
+            try {
+              const result = await submitEnquiryToBackend(payload);
+              if (result && result.delivered) {
+                showFormAlert(
+                  "success",
+                  "Thank you. Your enquiry has been received by the hospital desk."
+                );
+                form.reset();
+              } else {
+                showFormAlert(
+                  "success",
+                  "Validation passed. No backend email service is connected to this standalone HTML file, so this enquiry was NOT sent. Connect submitEnquiryToBackend() or call +91 90594 74225 directly."
+                );
+              }
+            } catch (err) {
+              showFormAlert(
+                "error",
+                "Could not send your enquiry right now. Please call the appointment desk at +91 90594 74225."
+              );
+            } finally {
+              submitBtn.disabled = false;
+            }
+          });
+        }
+
+        // ------------------------------------------------------------------
+        // 10. DYNAMIC COPYRIGHT YEAR
+        // ------------------------------------------------------------------
+        const yearEl = document.getElementById("current-year");
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+      })();
+    </script>
+  </body>
+</html>
