@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import {
   DepartmentRecord,
@@ -11,7 +11,12 @@ import {
   SEED_HOSPITAL_CONFIG,
   TestimonialRecord,
 } from '../data/hospitalSeed';
-import { auth, BOOTSTRAPPED_ADMIN_EMAIL, signInWithGoogle, signOutUser } from '../lib/firebase';
+import {
+  auth,
+  BOOTSTRAPPED_ADMIN_EMAIL,
+  signInWithGoogle,
+  signOutUser,
+} from '../lib/firebase';
 import {
   checkIsAdminRecord,
   fetchApprovedTestimonials,
@@ -38,6 +43,7 @@ interface AppContextValue {
   facilities: FacilityRecord[];
   testimonials: TestimonialRecord[];
   dataLoading: boolean;
+  catalogSyncedWithFirestore: boolean;
   refreshPublicData: () => Promise<void>;
 }
 
@@ -54,6 +60,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return 'en';
     }
   });
+  const langRef = useRef<Language>(lang);
+  langRef.current = lang;
+
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -63,9 +72,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [facilities, setFacilities] = useState<FacilityRecord[]>(SEED_FACILITIES);
   const [testimonials, setTestimonials] = useState<TestimonialRecord[]>([]);
   const [dataLoading, setDataLoading] = useState(true);
+  const [catalogSyncedWithFirestore, setCatalogSyncedWithFirestore] = useState(false);
 
   const setLang = useCallback((next: Language) => {
     setLangState(next);
+    langRef.current = next;
     document.documentElement.lang = next;
     try {
       localStorage.setItem(LANG_STORAGE_KEY, next);
@@ -88,11 +99,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         fetchFacilities(),
         fetchApprovedTestimonials(),
       ]);
-      setHospitalConfig(cfg);
-      setDepartments(depts);
-      setDoctors(docs);
-      setFacilities(facs);
+      setHospitalConfig(cfg.data);
+      setDepartments(depts.data);
+      setDoctors(docs.data);
+      setFacilities(facs.data);
       setTestimonials(testms);
+      setCatalogSyncedWithFirestore(
+        cfg.fromFirestore && depts.fromFirestore && docs.fromFirestore && facs.fromFirestore
+      );
     } finally {
       setDataLoading(false);
     }
@@ -102,6 +116,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     refreshPublicData();
   }, [refreshPublicData]);
 
+  // Subscribe once so toggling language never re-triggers Firebase Auth state checks or extra Firestore reads.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
@@ -111,33 +126,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           nextUser.email?.toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase();
         if (isBootstrapped) {
           setIsAdmin(true);
-        } else {
+        } else if (nextUser.emailVerified) {
           const fromDb = await checkIsAdminRecord(nextUser.uid);
-          setIsAdmin(fromDb && nextUser.emailVerified);
+          setIsAdmin(fromDb);
+        } else {
+          setIsAdmin(false);
         }
-        syncUserProfile(
-          nextUser.uid,
-          nextUser.displayName || 'Patient',
-          nextUser.email || '',
-          lang
-        ).catch(() => {
-          // non-blocking profile sync
-        });
+        if (nextUser.emailVerified) {
+          syncUserProfile(
+            nextUser.uid,
+            nextUser.displayName || 'Patient',
+            nextUser.email || '',
+            langRef.current
+          ).catch(() => {
+            // non-blocking profile sync
+          });
+        }
       } else {
         setIsAdmin(false);
       }
       setAuthReady(true);
     });
     return unsubscribe;
-  }, [lang]);
+  }, []);
 
   const signIn = useCallback(async () => {
-    try {
-      return await signInWithGoogle();
-    } catch (error) {
-      console.error('Google Sign-In error:', error);
-      throw error;
-    }
+    return signInWithGoogle();
   }, []);
 
   const logout = useCallback(async () => {
@@ -161,6 +175,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         facilities,
         testimonials,
         dataLoading,
+        catalogSyncedWithFirestore,
         refreshPublicData,
       }}
     >

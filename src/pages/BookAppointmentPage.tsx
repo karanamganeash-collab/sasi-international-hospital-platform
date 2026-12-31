@@ -14,8 +14,9 @@ import { useApp } from '../context/AppContext';
 import {
   AppointmentRecord,
   createAtomicAppointment,
-  fetchActiveSlotLocks,
+  subscribeActiveSlotLocks,
 } from '../lib/firestoreService';
+import { getFirebaseErrorMessage } from '../utils/firebaseHelpers';
 import {
   APPOINTMENT_TYPES,
   AppointmentType,
@@ -95,22 +96,22 @@ export function BookAppointmentPage() {
 
   useEffect(() => {
     if (step !== 4 || !selectedDoctor || !selectedDate) return;
-    let active = true;
     setSlotsLoading(true);
-    fetchActiveSlotLocks(selectedDoctor.id, selectedDate)
-      .then((locks) => {
-        if (!active) return;
+    const unsubscribe = subscribeActiveSlotLocks(
+      selectedDoctor.id,
+      selectedDate,
+      (locks) => {
         setLockedSlots(locks);
-        if (selectedSlot && locks.some((l) => l.toUpperCase() === selectedSlot.toUpperCase())) {
-          setSelectedSlot('');
-        }
-      })
-      .finally(() => {
-        if (active) setSlotsLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+        setSelectedSlot((prev) =>
+          prev && locks.some((l) => l.toUpperCase() === prev.toUpperCase()) ? '' : prev
+        );
+        setSlotsLoading(false);
+      },
+      () => {
+        setSlotsLoading(false);
+      }
+    );
+    return unsubscribe;
   }, [step, selectedDoctor, selectedDate]);
 
   const slotOptions = useMemo(() => {
@@ -172,11 +173,14 @@ export function BookAppointmentPage() {
       setConfirmed(record);
     } catch (error) {
       if (error instanceof Error && error.message === 'SLOT_ALREADY_TAKEN') {
-        setSubmitError('That time slot was just booked by another patient. Please choose another available slot.');
+        setSubmitError(getFirebaseErrorMessage(error, 'That time slot was just booked by another patient. Please choose another available slot.'));
         setStep(4);
       } else {
         setSubmitError(
-          'Could not complete booking confirmation. Please verify you are signed in with a verified Google account and try again.'
+          getFirebaseErrorMessage(
+            error,
+            'Could not complete booking confirmation. Please verify you are signed in with a verified Google account and try again.'
+          )
         );
       }
     } finally {

@@ -4,6 +4,8 @@ import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
+export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
+export const FIREBASE_DATABASE_ID = firebaseConfig.firestoreDatabaseId;
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
@@ -63,16 +65,17 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-export async function testFirestoreConnection(): Promise<boolean> {
+export async function testFirestoreConnection(): Promise<'connected' | 'offline'> {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
-    return true;
+    return 'connected';
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
       console.error('Please check your Firebase configuration.');
-      return false;
+      return 'offline';
     }
-    return true;
+    // A permission-denied response from the server confirms Firestore is reachable and rules are active.
+    return 'connected';
   }
 }
 

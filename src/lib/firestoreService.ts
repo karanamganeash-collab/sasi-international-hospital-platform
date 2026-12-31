@@ -1,15 +1,18 @@
 import {
   collection,
   doc,
+  getCountFromServer,
   getDoc,
   getDocs,
   limit,
+  onSnapshot,
   orderBy,
   query,
   runTransaction,
   serverTimestamp,
   setDoc,
   Timestamp,
+  Unsubscribe,
   updateDoc,
   where,
   writeBatch,
@@ -82,6 +85,17 @@ export interface AuditLogRecord {
   createdAt?: Timestamp | string;
 }
 
+export interface FirestoreCollectionCounts {
+  departments: number;
+  doctors: number;
+  facilities: number;
+  hospitalConfigExists: boolean;
+  appointments: number;
+  testimonials: number;
+  inquiries: number;
+  auditLogs: number;
+}
+
 export function formatFirestoreTimestamp(value: unknown): string {
   if (!value) return '—';
   if (typeof value === 'string') return value;
@@ -99,82 +113,74 @@ export function formatFirestoreTimestamp(value: unknown): string {
   return '—';
 }
 
-// ---------- Public Reads ----------
-export async function fetchHospitalConfig(): Promise<HospitalConfigRecord> {
-  const path = 'hospitalConfig/main';
+// ---------- Public Reads & Real-Time Listeners ----------
+export async function fetchHospitalConfig(): Promise<{ data: HospitalConfigRecord; fromFirestore: boolean }> {
   try {
     const snap = await getDoc(doc(db, 'hospitalConfig', 'main'));
     if (snap.exists()) {
-      return snap.data() as HospitalConfigRecord;
+      return { data: snap.data() as HospitalConfigRecord, fromFirestore: true };
     }
-    return SEED_HOSPITAL_CONFIG;
+    return { data: SEED_HOSPITAL_CONFIG, fromFirestore: false };
   } catch (error) {
     console.warn('Using verified default hospital config:', error);
-    return SEED_HOSPITAL_CONFIG;
+    return { data: SEED_HOSPITAL_CONFIG, fromFirestore: false };
   }
 }
 
-export async function fetchDepartments(): Promise<DepartmentRecord[]> {
+export async function fetchDepartments(): Promise<{ data: DepartmentRecord[]; fromFirestore: boolean }> {
   try {
-    const q = query(
-      collection(db, 'departments'),
-      where('active', '==', true),
-      limit(40)
-    );
+    const q = query(collection(db, 'departments'), where('active', '==', true), limit(40));
     const snap = await getDocs(q);
-    if (snap.empty) return SEED_DEPARTMENTS;
-    return snap.docs
-      .map((d) => d.data() as DepartmentRecord)
-      .sort((a, b) => a.displayOrder - b.displayOrder);
+    if (snap.empty) return { data: SEED_DEPARTMENTS, fromFirestore: false };
+    return {
+      data: snap.docs
+        .map((d) => d.data() as DepartmentRecord)
+        .sort((a, b) => a.displayOrder - b.displayOrder),
+      fromFirestore: true,
+    };
   } catch (error) {
     console.warn('Using verified initial departments:', error);
-    return SEED_DEPARTMENTS;
+    return { data: SEED_DEPARTMENTS, fromFirestore: false };
   }
 }
 
-export async function fetchDoctors(): Promise<DoctorRecord[]> {
+export async function fetchDoctors(): Promise<{ data: DoctorRecord[]; fromFirestore: boolean }> {
   try {
-    const q = query(
-      collection(db, 'doctors'),
-      where('active', '==', true),
-      limit(60)
-    );
+    const q = query(collection(db, 'doctors'), where('active', '==', true), limit(60));
     const snap = await getDocs(q);
-    if (snap.empty) return SEED_DOCTORS;
-    return snap.docs
-      .map((d) => d.data() as DoctorRecord)
-      .sort((a, b) => a.displayOrder - b.displayOrder);
+    if (snap.empty) return { data: SEED_DOCTORS, fromFirestore: false };
+    return {
+      data: snap.docs
+        .map((d) => d.data() as DoctorRecord)
+        .sort((a, b) => a.displayOrder - b.displayOrder),
+      fromFirestore: true,
+    };
   } catch (error) {
     console.warn('Using verified initial doctors:', error);
-    return SEED_DOCTORS;
+    return { data: SEED_DOCTORS, fromFirestore: false };
   }
 }
 
-export async function fetchFacilities(): Promise<FacilityRecord[]> {
+export async function fetchFacilities(): Promise<{ data: FacilityRecord[]; fromFirestore: boolean }> {
   try {
-    const q = query(
-      collection(db, 'facilities'),
-      where('active', '==', true),
-      limit(40)
-    );
+    const q = query(collection(db, 'facilities'), where('active', '==', true), limit(40));
     const snap = await getDocs(q);
-    if (snap.empty) return SEED_FACILITIES;
-    return snap.docs
-      .map((d) => d.data() as FacilityRecord)
-      .sort((a, b) => a.displayOrder - b.displayOrder);
+    if (snap.empty) return { data: SEED_FACILITIES, fromFirestore: false };
+    return {
+      data: snap.docs
+        .map((d) => d.data() as FacilityRecord)
+        .sort((a, b) => a.displayOrder - b.displayOrder),
+      fromFirestore: true,
+    };
   } catch (error) {
     console.warn('Using verified initial facilities:', error);
-    return SEED_FACILITIES;
+    return { data: SEED_FACILITIES, fromFirestore: false };
   }
 }
 
 export async function fetchApprovedTestimonials(): Promise<TestimonialRecord[]> {
   try {
-    const q = query(
-      collection(db, 'testimonials'),
-      where('approved', '==', true),
-      limit(20)
-    );
+    const q = query(collection(db, 'testimonials'), where('approved', '==', true), limit(20));
     const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as TestimonialRecord);
   } catch (error) {
@@ -183,22 +189,33 @@ export async function fetchApprovedTestimonials(): Promise<TestimonialRecord[]> 
   }
 }
 
-export async function fetchActiveSlotLocks(doctorId: string, appointmentDate: string): Promise<string[]> {
+export function subscribeActiveSlotLocks(
+  doctorId: string,
+  appointmentDate: string,
+  onUpdate: (lockedSlots: string[]) => void,
+  onError?: (err: unknown) => void
+): Unsubscribe {
   const path = 'appointmentLocks';
-  try {
-    const q = query(
-      collection(db, path),
-      where('status', '==', 'active'),
-      where('doctorId', '==', doctorId),
-      where('appointmentDate', '==', appointmentDate),
-      limit(50)
-    );
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => String(d.data().timeSlot || ''));
-  } catch (error) {
-    console.warn('Could not read slot locks:', error);
-    return [];
-  }
+  const q = query(
+    collection(db, path),
+    where('status', '==', 'active'),
+    where('doctorId', '==', doctorId),
+    limit(100)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const slots = snap.docs
+        .map((d) => d.data())
+        .filter((data) => data.appointmentDate === appointmentDate)
+        .map((data) => String(data.timeSlot || ''));
+      onUpdate(slots);
+    },
+    (error) => {
+      console.warn('Slot lock listener error:', error);
+      if (onError) onError(error);
+    }
+  );
 }
 
 // ---------- User Profile ----------
@@ -323,21 +340,26 @@ export async function createAtomicAppointment(input: CreateAppointmentInput): Pr
 }
 
 // ---------- Patient Portal ----------
-export async function fetchPatientAppointments(uid: string): Promise<AppointmentRecord[]> {
+export function subscribePatientAppointments(
+  uid: string,
+  onUpdate: (items: AppointmentRecord[]) => void,
+  onError: (err: unknown) => void
+): Unsubscribe {
   const path = 'appointments';
-  try {
-    const q = query(
-      collection(db, path),
-      where('ownerUid', '==', uid),
-      limit(50)
-    );
-    const snap = await getDocs(q);
-    return snap.docs
-      .map((d) => d.data() as AppointmentRecord)
-      .sort((a, b) => b.appointmentDate.localeCompare(a.appointmentDate));
-  } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, path);
-  }
+  const q = query(collection(db, path), where('ownerUid', '==', uid), limit(50));
+  return onSnapshot(
+    q,
+    (snap) => {
+      const items = snap.docs
+        .map((d) => d.data() as AppointmentRecord)
+        .sort((a, b) => b.appointmentDate.localeCompare(a.appointmentDate));
+      onUpdate(items);
+    },
+    (error) => {
+      console.error('Patient appointments listener error:', error);
+      onError(error);
+    }
+  );
 }
 
 export async function requestAppointmentReschedule(appointmentId: string, note: string) {
@@ -413,7 +435,7 @@ export async function submitContactInquiry(data: {
   }
 }
 
-// ---------- Admin Audit & Helpers ----------
+// ---------- Admin Audit, Live Sync & CRUD ----------
 export async function logAdminAction(
   action: string,
   targetCollection: string,
@@ -448,6 +470,38 @@ export async function checkIsAdminRecord(uid: string): Promise<boolean> {
   }
 }
 
+export async function fetchFirebaseCollectionCounts(): Promise<FirestoreCollectionCounts> {
+  const [
+    deptCount,
+    docCount,
+    facCount,
+    cfgSnap,
+    aptCount,
+    testmCount,
+    inqCount,
+    auditCount,
+  ] = await Promise.all([
+    getCountFromServer(collection(db, 'departments')),
+    getCountFromServer(collection(db, 'doctors')),
+    getCountFromServer(collection(db, 'facilities')),
+    getDoc(doc(db, 'hospitalConfig', 'main')),
+    getCountFromServer(collection(db, 'appointments')),
+    getCountFromServer(collection(db, 'testimonials')),
+    getCountFromServer(collection(db, 'inquiries')),
+    getCountFromServer(collection(db, 'auditLogs')),
+  ]);
+  return {
+    departments: deptCount.data().count,
+    doctors: docCount.data().count,
+    facilities: facCount.data().count,
+    hospitalConfigExists: cfgSnap.exists(),
+    appointments: aptCount.data().count,
+    testimonials: testmCount.data().count,
+    inquiries: inqCount.data().count,
+    auditLogs: auditCount.data().count,
+  };
+}
+
 export async function seedInitialHospitalData() {
   const batch = writeBatch(db);
   batch.set(doc(db, 'hospitalConfig', 'main'), {
@@ -465,22 +519,97 @@ export async function seedInitialHospitalData() {
   }
   try {
     await batch.commit();
-    await logAdminAction('SEED_INITIAL_DATA', 'hospitalConfig', 'main', 'Seeded verified hospital config, 9 departments, 4 doctors, and 8 facilities.');
+    await logAdminAction(
+      'SEED_INITIAL_DATA',
+      'hospitalConfig',
+      'main',
+      'Seeded verified hospital config, 9 departments, 4 doctors, and 8 facilities into Firestore.'
+    );
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, 'seed');
   }
 }
 
-export async function fetchAllAppointmentsAdmin(): Promise<AppointmentRecord[]> {
+export async function fetchAllDepartmentsAdmin(): Promise<DepartmentRecord[]> {
   try {
-    const q = query(collection(db, 'appointments'), limit(100));
-    const snap = await getDocs(q);
-    return snap.docs
-      .map((d) => d.data() as AppointmentRecord)
-      .sort((a, b) => b.appointmentDate.localeCompare(a.appointmentDate));
+    const snap = await getDocs(query(collection(db, 'departments'), limit(60)));
+    if (snap.empty) return SEED_DEPARTMENTS;
+    return snap.docs.map((d) => d.data() as DepartmentRecord).sort((a, b) => a.displayOrder - b.displayOrder);
   } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, 'appointments');
+    handleFirestoreError(error, OperationType.LIST, 'departments');
   }
+}
+
+export async function fetchAllDoctorsAdmin(): Promise<DoctorRecord[]> {
+  try {
+    const snap = await getDocs(query(collection(db, 'doctors'), limit(80)));
+    if (snap.empty) return SEED_DOCTORS;
+    return snap.docs.map((d) => d.data() as DoctorRecord).sort((a, b) => a.displayOrder - b.displayOrder);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'doctors');
+  }
+}
+
+export async function fetchAllFacilitiesAdmin(): Promise<FacilityRecord[]> {
+  try {
+    const snap = await getDocs(query(collection(db, 'facilities'), limit(60)));
+    if (snap.empty) return SEED_FACILITIES;
+    return snap.docs.map((d) => d.data() as FacilityRecord).sort((a, b) => a.displayOrder - b.displayOrder);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'facilities');
+  }
+}
+
+export function subscribeAdminAppointments(
+  onUpdate: (items: AppointmentRecord[]) => void,
+  onError: (err: unknown) => void
+): Unsubscribe {
+  return onSnapshot(
+    query(collection(db, 'appointments'), limit(100)),
+    (snap) => {
+      onUpdate(
+        snap.docs
+          .map((d) => d.data() as AppointmentRecord)
+          .sort((a, b) => b.appointmentDate.localeCompare(a.appointmentDate))
+      );
+    },
+    (error) => {
+      console.error('Admin appointments listener error:', error);
+      onError(error);
+    }
+  );
+}
+
+export function subscribeAdminInquiries(
+  onUpdate: (items: InquiryRecord[]) => void,
+  onError: (err: unknown) => void
+): Unsubscribe {
+  return onSnapshot(
+    query(collection(db, 'inquiries'), limit(100)),
+    (snap) => {
+      onUpdate(snap.docs.map((d) => d.data() as InquiryRecord));
+    },
+    (error) => {
+      console.error('Admin inquiries listener error:', error);
+      onError(error);
+    }
+  );
+}
+
+export function subscribeAdminAuditLogs(
+  onUpdate: (items: AuditLogRecord[]) => void,
+  onError: (err: unknown) => void
+): Unsubscribe {
+  return onSnapshot(
+    query(collection(db, 'auditLogs'), orderBy('createdAt', 'desc'), limit(100)),
+    (snap) => {
+      onUpdate(snap.docs.map((d) => d.data() as AuditLogRecord));
+    },
+    (error) => {
+      console.error('Admin auditLogs listener error:', error);
+      onError(error);
+    }
+  );
 }
 
 export async function updateAppointmentStatusAdmin(
@@ -511,10 +640,17 @@ export async function updateAppointmentStatusAdmin(
 
 export async function saveDoctorAdmin(doctor: DoctorRecord) {
   try {
-    await setDoc(doc(db, 'doctors', doctor.id), {
-      ...doctor,
-      updatedAt: serverTimestamp(),
-    });
+    const existingSnap = await getCountFromServer(collection(db, 'doctors'));
+    const batch = writeBatch(db);
+    if (existingSnap.data().count === 0) {
+      for (const seedDoc of SEED_DOCTORS) {
+        if (seedDoc.id !== doctor.id) {
+          batch.set(doc(db, 'doctors', seedDoc.id), { ...seedDoc, updatedAt: serverTimestamp() });
+        }
+      }
+    }
+    batch.set(doc(db, 'doctors', doctor.id), { ...doctor, updatedAt: serverTimestamp() });
+    await batch.commit();
     await logAdminAction('UPSERT_DOCTOR', 'doctors', doctor.id, `Saved profile for ${doctor.fullName}`);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, `doctors/${doctor.id}`);
@@ -523,13 +659,39 @@ export async function saveDoctorAdmin(doctor: DoctorRecord) {
 
 export async function saveDepartmentAdmin(dept: DepartmentRecord) {
   try {
-    await setDoc(doc(db, 'departments', dept.id), {
-      ...dept,
-      updatedAt: serverTimestamp(),
-    });
+    const existingSnap = await getCountFromServer(collection(db, 'departments'));
+    const batch = writeBatch(db);
+    if (existingSnap.data().count === 0) {
+      for (const seedDept of SEED_DEPARTMENTS) {
+        if (seedDept.id !== dept.id) {
+          batch.set(doc(db, 'departments', seedDept.id), { ...seedDept, updatedAt: serverTimestamp() });
+        }
+      }
+    }
+    batch.set(doc(db, 'departments', dept.id), { ...dept, updatedAt: serverTimestamp() });
+    await batch.commit();
     await logAdminAction('UPSERT_DEPARTMENT', 'departments', dept.id, `Saved department ${dept.nameEn}`);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, `departments/${dept.id}`);
+  }
+}
+
+export async function saveFacilityAdmin(fac: FacilityRecord) {
+  try {
+    const existingSnap = await getCountFromServer(collection(db, 'facilities'));
+    const batch = writeBatch(db);
+    if (existingSnap.data().count === 0) {
+      for (const seedFac of SEED_FACILITIES) {
+        if (seedFac.id !== fac.id) {
+          batch.set(doc(db, 'facilities', seedFac.id), { ...seedFac, updatedAt: serverTimestamp() });
+        }
+      }
+    }
+    batch.set(doc(db, 'facilities', fac.id), { ...fac, updatedAt: serverTimestamp() });
+    await batch.commit();
+    await logAdminAction('UPSERT_FACILITY', 'facilities', fac.id, `Saved facility ${fac.titleEn}`);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, `facilities/${fac.id}`);
   }
 }
 
@@ -567,31 +729,11 @@ export async function saveTestimonialAdmin(item: TestimonialRecord) {
   }
 }
 
-export async function fetchInquiriesAdmin(): Promise<InquiryRecord[]> {
-  try {
-    const q = query(collection(db, 'inquiries'), limit(100));
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => d.data() as InquiryRecord);
-  } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, 'inquiries');
-  }
-}
-
 export async function updateInquiryStatusAdmin(id: string, status: 'new' | 'reviewed' | 'resolved') {
   try {
     await updateDoc(doc(db, 'inquiries', id), { status });
     await logAdminAction('UPDATE_INQUIRY_STATUS', 'inquiries', id, `Marked inquiry ${id} as ${status}`);
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, `inquiries/${id}`);
-  }
-}
-
-export async function fetchAuditLogsAdmin(): Promise<AuditLogRecord[]> {
-  try {
-    const q = query(collection(db, 'auditLogs'), orderBy('createdAt', 'desc'), limit(100));
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => d.data() as AuditLogRecord);
-  } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, 'auditLogs');
   }
 }

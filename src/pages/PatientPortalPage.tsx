@@ -5,10 +5,11 @@ import { useApp } from '../context/AppContext';
 import {
   AppointmentRecord,
   cancelAppointmentByPatient,
-  fetchPatientAppointments,
   requestAppointmentReschedule,
+  subscribePatientAppointments,
   updatePatientContact,
 } from '../lib/firestoreService';
+import { getFirebaseErrorMessage } from '../utils/firebaseHelpers';
 import { formatShortDate, getISTDateString, isTerminalAppointmentStatus } from '../utils/bookingLogic';
 import { LanguageToggle } from '../components/LanguageToggle';
 
@@ -29,26 +30,29 @@ export function PatientPortalPage() {
   const [newPhone, setNewPhone] = useState('');
   const [newEmail, setNewEmail] = useState('');
 
-  const loadData = async () => {
-    if (!user) return;
+  useEffect(() => {
+    if (!authReady) return;
+    if (!user) {
+      setAppointments([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError('');
-    try {
-      const list = await fetchPatientAppointments(user.uid);
-      setAppointments(list);
-    } catch {
-      setError('Unable to load your appointments right now. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (authReady && user) {
-      loadData();
-    } else if (authReady && !user) {
-      setAppointments([]);
-    }
+    const unsubscribe = subscribePatientAppointments(
+      user.uid,
+      (list) => {
+        setAppointments(list);
+        setLoading(false);
+      },
+      (err) => {
+        setError(
+          getFirebaseErrorMessage(err, 'Unable to load your appointments right now. Please try again.')
+        );
+        setLoading(false);
+      }
+    );
+    return unsubscribe;
   }, [authReady, user?.uid]);
 
   const todayIST = getISTDateString();
@@ -70,34 +74,33 @@ export function PatientPortalPage() {
     try {
       await cancelAppointmentByPatient(apt);
       setNotice(`Appointment ${apt.bookingId} cancelled and time slot released.`);
-      await loadData();
-    } catch {
-      setError('Could not cancel this appointment.');
+    } catch (err) {
+      setError(getFirebaseErrorMessage(err, 'Could not cancel this appointment.'));
     }
   };
 
   const handleRescheduleSubmit = async () => {
     if (!rescheduleTarget) return;
+    setError('');
     try {
       await requestAppointmentReschedule(rescheduleTarget.id, rescheduleNote || 'Requested via Patient Portal');
       setNotice(`Reschedule request submitted for ${rescheduleTarget.bookingId}.`);
       setRescheduleTarget(null);
       setRescheduleNote('');
-      await loadData();
-    } catch {
-      setError('Could not submit reschedule request.');
+    } catch (err) {
+      setError(getFirebaseErrorMessage(err, 'Could not submit reschedule request.'));
     }
   };
 
   const handleContactUpdate = async () => {
     if (!contactTarget || newPhone.trim().length < 8) return;
+    setError('');
     try {
       await updatePatientContact(contactTarget.id, newPhone, newEmail);
       setNotice(`Updated contact details for ${contactTarget.bookingId}.`);
       setContactTarget(null);
-      await loadData();
-    } catch {
-      setError('Could not update contact details.');
+    } catch (err) {
+      setError(getFirebaseErrorMessage(err, 'Could not update contact details.'));
     }
   };
 
@@ -128,7 +131,11 @@ export function PatientPortalPage() {
           )}
           <button
             type="button"
-            onClick={() => signIn().catch(() => setError('Sign-in was cancelled or blocked.'))}
+            onClick={() =>
+              signIn().catch((err) =>
+                setError(getFirebaseErrorMessage(err, 'Sign-in was cancelled or blocked.'))
+              )
+            }
             className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0877C9] rounded-lg hover:bg-[#065FA3] transition-colors cursor-pointer"
           >
             {t.portal.signInCta}

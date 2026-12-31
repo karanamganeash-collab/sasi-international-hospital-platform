@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { submitContactInquiry } from '../lib/firestoreService';
+import { getFirebaseErrorMessage } from '../utils/firebaseHelpers';
 import { contactInquirySchema } from '../utils/bookingLogic';
 import { LanguageToggle } from '../components/LanguageToggle';
 
@@ -49,8 +50,13 @@ export function ContactPage() {
       setSuccess(t.contact.success);
       setSubject('');
       setMessage('');
-    } catch {
-      setSubmitErr('Please sign in with Google to securely submit your inquiry, or call the hospital directly.');
+    } catch (err) {
+      setSubmitErr(
+        getFirebaseErrorMessage(
+          err,
+          'Please sign in with Google to securely submit your inquiry, or call the hospital directly.'
+        )
+      );
     } finally {
       setSaving(false);
     }
